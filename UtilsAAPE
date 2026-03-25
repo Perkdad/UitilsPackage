@@ -1,0 +1,593 @@
+/*
+ * Name:       Aaron Perkins   
+ *
+ * Date:       04/12/2025
+ *
+ * Filename:   UtilsAAPE.java
+ *
+ * Purpose:    Construct a series of utility methods to be called
+ *             statically by applications using:
+ *                 UtilsAAPE.method()
+ *
+ *             THIS FILE RELIES UPON HAVING CS12Date.java IN LOCAL DIRECTORY
+ */
+
+
+import java.util.Scanner;
+import java.util.Random;
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.*;
+
+public class UtilsAAPE {
+    
+    // loopStop set to false to allow readString to function
+    // normally while pause method is not being used
+    private static boolean loopStop = false;
+    
+    //============================
+    // User input methods; integer
+    //============================
+    
+    // get an int value
+    public static int readInt(String prompt, boolean guiMode) {
+    
+        // Declarations
+        int data = 0; // set to 0 for compiler
+        boolean failed = true;
+        
+        String garbage;
+        String inputStr;
+        Scanner input;
+        
+        // Input selection to Gui or Scanner
+        if (guiMode) {
+        
+            while (failed == true) {
+                try {
+                    // this is fine: anything we enter can become a String
+                    inputStr = JOptionPane.showInputDialog(null, prompt);
+                
+                    // this next statement could possibly fail
+                    data = Integer.parseInt(inputStr);
+                
+                    // if we get here, good input, so toggle the flag
+                    failed = false;
+                }
+                catch(NumberFormatException nfe) {
+                
+                }
+            }
+            
+        }
+        
+        else {
+    
+            //Scanner input;
+            
+            input = new Scanner(System.in);
+            System.out.print(prompt);
+            
+            while ( !input.hasNextInt() ) {
+                // flush input buffer
+                garbage = input.nextLine();
+                System.out.print("\nPlease enter a valid integer\n");
+                System.out.print(prompt);
+            }
+            
+            data = input.nextInt();
+        }
+        
+        return data;   
+    }
+    
+    //-------------------------------------------------------------------------------------------------------------------
+    
+    //===========================
+    // User input methods; double
+    //===========================
+    
+    // get an int value
+    public static double readDouble(String prompt, boolean guiMode) {
+    
+        // Declarations
+        double data = 0; // set to 0 for compiler
+        boolean failed = true;
+        
+        String garbage;
+        String inputStr;
+        Scanner input;
+        
+        // Input selection to Gui or Scanner
+        if (guiMode) {
+        
+            while (failed == true) {
+                try {
+                    // this is fine: anything we enter can become a String
+                    inputStr = JOptionPane.showInputDialog(null, prompt);
+                
+                    // this next statement could possibly fail
+                    data = Double.parseDouble(inputStr);
+                
+                    // if we get here, good input, so toggle the flag
+                    failed = false;
+                }
+                catch(NumberFormatException nfe) {
+                
+                }
+            }
+            
+        }
+        
+        else {
+    
+            //Scanner input;
+            
+            input = new Scanner(System.in);
+            System.out.print(prompt);
+            
+            while ( !input.hasNextDouble() ) {
+                // flush input buffer
+                garbage = input.nextLine();
+                System.out.print("\nPlease enter a valid number\n");
+                System.out.print(prompt);
+            }
+            
+            data = input.nextDouble();
+        }
+        
+        return data;   
+    }
+    
+    //-------------------------------------------------------------------------------------------------------------------
+    
+    //============================
+    // User input methods; by char
+    //============================
+    
+    public static char readChar(String prompt, boolean guiMode) {
+        
+        // Declarations
+        char letter;
+        //boolean failed = true;
+        
+        String inputStr;
+        String line;
+        Scanner input = new Scanner(System.in);
+        
+        // Input selection to Gui or Scanner
+        if (guiMode) {
+            
+            // Initial Call for Gui
+            inputStr = JOptionPane.showInputDialog(null, prompt);
+            
+                // Empty string loop
+                // Loops until valid entry
+                while ( inputStr.isEmpty() ) {
+                    System.out.print("\nPlease enter a valid option 1\n");
+                    inputStr = JOptionPane.showInputDialog(null, prompt);
+                }
+                
+            letter = inputStr.charAt(0);
+        }
+        
+        // Enter into scanner if Gui not in Gui Mode
+        else {
+            
+            // Scanner Prompt and input
+            System.out.print(prompt);
+            line = input.nextLine();
+            
+            // Empty string loop
+            // Loops until valid entry
+            while ( line.isEmpty() ) {
+                System.out.print("\nPlease enter a valid option 2\n");
+                System.out.print(prompt);
+                line = input.nextLine();
+            }
+            
+            // Convert scanner entry into char
+            letter = line.charAt(0);
+        }
+        
+        return letter;
+    }
+    
+    //-------------------------------------------------------------------------------------------------------------------
+    
+    //==============================
+    // User input methods; by String
+    //==============================
+    
+    public static String readString(String prompt, boolean guiMode) {
+        
+        // Declarations
+        String myString;
+        //boolean failed = true;
+        
+        String inputStr;
+        String line;
+        Scanner input = new Scanner(System.in);
+        
+        // Input selection to Gui or Scanner
+        if (guiMode) {
+            
+            // Initial Call for Gui
+            inputStr = JOptionPane.showInputDialog(null, prompt);
+            
+                // Empty string loop
+                // Loops until valid entry
+                while ( inputStr.isEmpty() ) {
+                    System.out.print("\nPlease enter a valid option 3\n");
+                    inputStr = JOptionPane.showInputDialog(null, prompt);
+                }
+                
+            myString = inputStr;
+        }
+        
+        // Enter into scanner if Gui not in Gui Mode
+        else {
+            
+            // Scanner Prompt and input
+            System.out.print(prompt);
+            line = input.nextLine();
+            
+            // Empty string loop
+            // Loops until valid entry
+            while ( line.isEmpty() && !loopStop ) { // ***** Added && pauseString to prevent pause method from access *****
+                System.out.print("\nPlease enter a valid option 4\n");
+                System.out.print(prompt);
+                line = input.nextLine();
+            }
+            
+            // Convert scanner entry into char
+            myString = line;
+        }
+        
+        return myString;
+    }
+    
+    //===================================================================================================================
+    
+    //========================
+    // Random Number Generator
+    //========================
+    
+    // Returns a random number from user input min and max values
+    public static int randomInt(int minVal, int maxVal) {
+        
+        // Declarations
+        int randNum;
+        Random rando;
+        
+        // Initializations
+        rando = new Random();
+        
+        // Error handling for min value greater or equal to max value
+        while ( minVal >= maxVal ) {
+            System.out.println("The minimum value cannot be greater than or equal to the maximum value");
+            minVal = UtilsAAPE.readInt("Enter minimum value: ", false);
+            maxVal = UtilsAAPE.readInt("Enter maximum value: ", false);
+        }
+        
+        // Calculations
+        randNum = rando.nextInt(maxVal - minVal + 1) + minVal;
+        
+        return randNum;
+    }
+    
+    //===================================================================================================================
+    
+    //====================
+    // Age-related methods
+    //====================
+    
+    // errorBypass set up to allow future reference when appropriate
+    public static int getAge(CS12Date dateBd, CS12Date dateRef, boolean errorBypass) {
+    
+        //====================================
+        // Variable delcarations with defaults
+        //====================================
+        
+        int age;
+        int monthBd, dayBd, yearBd;
+        int monthRef, dayRef, yearRef;
+        
+        //=============================
+        // Update Variables from Client
+        //=============================
+        
+        monthBd  = dateBd.getMonth();
+        dayBd    = dateBd.getDay();
+        yearBd   = dateBd.getYear();
+        monthRef = dateRef.getMonth();
+        dayRef   = dateRef.getDay();
+        yearRef  = dateRef.getYear();
+        
+        //=========================================
+        // Check for all possible FUTURE birthdates
+        //=========================================
+        
+        // case 1: Check for Birth Year greater than Reference Year
+        if (yearBd > yearRef) {
+            age = -1; 
+        }
+                
+        // case 2: Check for Birth Year equal to Reference Year
+        //         and Birth Month greater than Reference Month
+        else if((yearBd == yearRef) && (monthBd > monthRef)) {
+            age = -1;
+        }
+        
+        // case 3: Check for Birth Year equal to Reference Year,
+        //         Birth Month equal Reference Month, and 
+        //         Birth Day greater that Reference Day
+        else if((yearBd == yearRef) && (monthBd == monthRef) && (dayBd > dayRef)) {
+            age = -1;
+        }
+        
+        //=============================================
+        // Individual has been born and has a Birthdate
+        //=============================================
+                
+        // case 4: Check for Birth Year less than Reference year
+        //         and Birth Month less than Reference Month
+        else if ((yearBd <= yearRef) && (monthBd < monthRef)) {
+            age = (yearRef - yearBd);
+        }
+            
+        // case 5: Check for Birth Year less than or equal to Reference Year,
+        //         Birth Moth less than or equal to Reference month, and
+        //         Birth Day less than or equal to Reference Day
+        else if ((yearBd <= yearRef) && (monthBd <= monthRef) && (dayBd <= dayRef)) {
+            age = (yearRef - yearBd);
+        }
+            
+        // case 6: All other birthdays Year - 1
+        else {
+            age = (yearRef - yearBd - 1);
+        }
+        
+        // Returns error statement if age less than 0
+        if(age < 0 && errorBypass == false) {
+            System.out.println("\n***Put that bun back in the oven, it isn't finished cooking!***");
+            System.out.printf("The provided birthday %s is after reference date %s: age = %s\n\n", dateBd, dateRef, age);
+        }
+        
+        return age;
+        
+    } // end 2-input overloaded version
+    
+    //-------------------------------------------------------------------------------------------------------------------
+
+    // returns the age as of TODAY'S date (1-input overloaded form, NO CHANGES NEEDED, DO NOT EDIT)
+    public static int getAge(CS12Date dateBd, boolean errorBypass) {
+        int age;
+        CS12Date dateToday = today();
+        
+        // calls overloaded version of above method, using TODAY as the reference date
+        age = getAge(dateBd, dateToday, errorBypass);  
+        return age;
+        
+    } // end 1-input overloaded version
+    
+    //=====================
+    // date-related methods 
+    //=====================
+    
+    // returns today's date as a CS12Date (NO CHANGES NEEDED, DO NOT EDIT)
+    public static CS12Date today() {
+    
+        // simply return a default date, which is today
+        return new CS12Date();
+        
+    }
+    
+    //-------------------------------------------------------------------------------------------------------------------
+    //===================================================================================================================
+    
+    // execution related methods ------------------------------------------------
+    
+    // pauses execution until any key is pressed, specific prompt
+    public static void pause(String message) {
+        // ignores any returned value
+        UtilsAAPE.readString(message, false);
+        System.out.println();
+    }
+    
+    
+    
+    
+    
+    //**********************************************************
+    //**********************************************************
+    // pauses execution until any key is pressed, generic prompt
+    // loopStop prevents pause from entering readString
+    public static void pause() {
+        loopStop = true;
+        pause("Press <Enter> to continue... ");
+        //loopStop = true;
+    }
+    //**********************************************************
+    //**********************************************************
+    
+    //-------------------------------------------------------------------------------------------------------------------
+
+    // display related methods --------------------------------------------------
+
+    // prints a specified character N times
+    public static void spacer(char ch, int num) {
+        // print specified char N times
+        for (int i=0; i<num; i++) {
+            System.out.print(ch);
+        }
+        System.out.println();
+    }
+    
+    // prints a default character N times
+    public static void spacer(int num) {
+        final char SEP_CHAR = '=';   // default separator character
+        
+        // overloaded call to the other version
+        spacer(SEP_CHAR, num);
+    }
+    
+    // prints a default spacer, = x40 wide
+    public static void spacer() {
+        final char SEP_CHAR = '=';   // default separator character
+        final int SEP_NUM = 40;      // default separator width
+        
+        // overloaded call to the other version
+        spacer(SEP_CHAR, SEP_NUM);
+    }
+
+    //-------------------------------------------------------------------------------------------------------------------
+    
+    // Added Sp2024: these also do the same thing, except now using an available String method
+    // Here, it's implied that the spacer is a single-length STRING character
+    // For now, the existing message() methods still use the char versions of this
+
+    // prints a specified string spacer N times
+    public static void spacerStr(String ch, int num) {
+        System.out.println(ch.repeat(num));
+    }
+    
+    // prints a default string spacer N times
+    public static void spacerStr(int num) {
+        final String SEP_CHAR = "=";   // default separator character
+        
+        // overloaded call to the other version
+        spacerStr(SEP_CHAR, num);
+    }
+    
+    // prints a default string spacer, = x40 wide
+    public static void spacerStr() {
+        final String SEP_CHAR = "=";   // default separator character
+        final int SEP_NUM = 40;        // default separator width
+        
+        // overloaded call to the other version
+        spacerStr(SEP_CHAR, SEP_NUM);
+    }
+    
+    //-------------------------------------------------------------------------------------------------------------------
+       
+    // print a message with or without surrounding bounding box
+    public static void message(String msg, boolean box) {
+        // print message w/o boxing
+        if (!box) {
+            System.out.println(msg);
+        }
+        
+        // prints message WITH boxing, using length of desired message
+        else {
+            //spacer('=', msg.length());
+            spacerStr("=", msg.length());
+            System.out.println(msg);
+            //spacer('=', msg.length());
+            spacerStr("=", msg.length());
+        }
+    }
+    
+    //-------------------------------------------------------------------------------------------------------------------
+    
+    // print one blank line
+    public static void blank() {
+        System.out.println();
+    }
+    
+    // overloaded version, prints N blank lines
+    public static void blank(int num) {
+        for (int i=1; i<=num; i++) {
+            blank();
+        }
+    }
+    
+    
+    //-------------------------------------------------------------------------------------------------------------------
+    //===================================================================================================================
+    //===================================================================================================================
+    //-------------------------------------------------------------------------------------------------------------------
+    
+    //*********
+    //Jigsaw!!!
+    //*********
+    
+    // Creates popup with jigsaw image created in Braille art
+    public void jigsawPuzzle() {
+    
+        // Create the JFrame
+        JFrame frame = new JFrame("Jigsaw Puppet Head");
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setSize(400, 480);
+
+        // Create a JTextArea for the Braille art
+        JTextArea textArea = new JTextArea();
+        textArea.setFont(new Font("DejaVu Sans Mono", Font.PLAIN, 14)); // Braille-compatible font
+        textArea.setEditable(false);
+        textArea.setBackground(Color.BLACK);
+        textArea.setForeground(Color.WHITE);
+        textArea.setLineWrap(false); // Prevent text wrapping
+        
+        // Add the text area to the frame
+        frame.add(textArea);
+
+        // Add key listener to close the frame
+        addCloseOnKeyListener(frame);
+
+        // Center the frame and make it visible
+        frame.setLocationRelativeTo(null);
+        frame.setVisible(true);
+        
+        // The Braille ASCII art
+        String art = """
+            ⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄
+            ⠄⠄⠄⠄⠄⠄⠄⠄⣀⣤⣴⣶⣶⣿⣿⣿⣿⣶⣶⡄⠄⠄⠄
+            ⠄⠄⠄⠄⠄⢀⣴⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣧⠄⠄
+            ⠄⠄⠄⢀⣴⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣄⠄
+            ⠄⠄⠄⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣦
+            ⠄⠄⠄⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡟⠋⠄⠄⠉⠿
+            ⠄⠄⢸⣿⣿⡿⠟⠛⠛⠿⣿⣿⣿⣿⣿⣿⣿⡇⠄⣶⠒⣦⠄
+            ⠄⠄⠘⣿⣿⠁⠄⣠⠒⡄⢹⣿⣿⣿⣿⣿⣿⣷⡀⠉⠉⣁⣴
+            ⠄⠄⠄⣿⣿⣦⡀⠉⠊⠁⠸⣿⣿⣿⣿⣿⣿⣿⣟⣭⣿⣿⣿
+            ⠄⠄⠄⣿⣿⣿⣿⣶⣶⣷⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
+            ⠄⠄⢸⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
+            ⠄⠄⠈⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
+            ⠄⠄⠄⠘⣿⣿⣿⡟⠻⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡿⠟⠉
+            ⠄⠄⠄⠄⠈⢿⣿⣿⣄⠄⠉⠻⠿⠿⣛⣛⣫⣭⣿⣯⠴⠄⠄
+            ⠄⠄⠄⠄⠄⠄⠙⠿⣿⣆⠄⠄⠐⣯⣿⣿⣿⣿⣿⠉⡀⠄⠄
+            ⠄⠄⠄⠄⠄⠄⠄⢄⠉⢻⣷⣄⠄⠐⢄⣨⣥⣤⡷⠖⠁⠄⠄
+            ⠄⠄⠄⠄⢠⠄⠄⢸⣷⣤⡀⠈⠂⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄
+            Jigsaw Puppet Head
+            
+            Hello! 
+            I would like to teach you to play a game.
+            
+            Press ANY key to continue""";
+            
+            //return art:
+
+        // Set the art in the JTextArea
+        textArea.setText(art);
+
+        // Add the JTextArea to a JScrollPane and the frame
+        frame.add(new JScrollPane(textArea));
+        frame.setVisible(true);
+    
+    }
+    
+    // Method used for closing the Jigsaw popup
+    public void addCloseOnKeyListener(JFrame frame) {
+        // Add KeyListener to the frame
+        frame.addKeyListener(new KeyAdapter() {
+            @Override
+            public void keyPressed(KeyEvent e) {
+                frame.dispose(); // Close the frame on any key press
+            }
+        });
+
+        // Ensure the frame can receive key events
+        frame.setFocusable(true);
+        frame.requestFocusInWindow();
+    }
+       
+} // end class
